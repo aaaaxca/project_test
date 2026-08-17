@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 상반기 수강생 만족도 설문 결과</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F4F6F1;
+    --card:#FFFFFF;
+    --line:#DEE5D9;
+    --ink:#1E2A22;
+    --ink-soft:#5C6B5F;
+
+    --vs:#1F6F5C;   /* 매우만족 */
+    --s:#6FAE8C;    /* 만족 */
+    --n:#E7DFC7;    /* 보통 */
+    --d:#E2924F;    /* 불만족 */
+    --vd:#B23A2E;   /* 매우불만족 */
+    --empty:#C9CFC5;
+
+    --highlight:#C9482B;      /* 3번 문항 강조색 */
+    --highlight-bg:#FBEAE4;   /* 3번 문항 강조 배경 */
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Noto Sans KR', sans-serif;
+    padding:52px 20px 80px;
+  }
+  .page{max-width:960px; margin:0 auto;}
+
+  header{margin-bottom:36px;}
+  .eyebrow{
+    font-size:12px; letter-spacing:0.2em; font-weight:700;
+    color:var(--vs); margin-bottom:12px;
+  }
+  h1{
+    font-family:'Noto Serif KR', serif;
+    font-weight:900;
+    font-size:clamp(26px,4vw,36px);
+    margin:0 0 10px;
+    letter-spacing:-0.01em;
+  }
+  .lede{
+    font-size:14.5px;
+    color:var(--ink-soft);
+    max-width:560px;
+    line-height:1.7;
+  }
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:32px;
+    margin-bottom:24px;
+  }
+
+  /* Summary section */
+  .summary{
+    display:grid;
+    grid-template-columns:260px 1fr;
+    gap:36px;
+    align-items:center;
+  }
+  .summary-title{
+    font-family:'Noto Serif KR', serif;
+    font-weight:700;
+    font-size:17px;
+    margin:0 0 4px;
+  }
+  .summary-sub{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    margin-bottom:18px;
+  }
+  .legend-list{list-style:none; margin:0; padding:0;}
+  .legend-list li{
+    display:flex; align-items:center; gap:10px;
+    font-size:14px;
+    padding:7px 0;
+    border-bottom:1px dashed var(--line);
+  }
+  .legend-list li:last-child{border-bottom:none;}
+  .swatch{width:13px; height:13px; border-radius:3px; flex-shrink:0;}
+  .legend-name{flex:1; font-weight:500;}
+  .legend-pct{font-weight:900; font-variant-numeric:tabular-nums; min-width:52px; text-align:right;}
+  .legend-count{font-size:12px; color:var(--ink-soft); min-width:48px; text-align:right;}
+
+  /* Breakdown section */
+  .section-title{
+    font-family:'Noto Serif KR', serif;
+    font-weight:700;
+    font-size:19px;
+    margin:0 0 4px;
+  }
+  .section-sub{
+    font-size:13px;
+    color:var(--ink-soft);
+    margin-bottom:20px;
+  }
+  .scale-legend{
+    display:flex; flex-wrap:wrap; gap:14px;
+    font-size:12.5px; color:var(--ink-soft);
+    margin-bottom:22px;
+    padding-bottom:18px;
+    border-bottom:1px solid var(--line);
+  }
+  .scale-legend span{display:inline-flex; align-items:center; gap:6px;}
+
+  svg text{font-family:'Noto Sans KR', sans-serif;}
+
+  .cat-tag{
+    display:inline-block;
+    font-size:10.5px; font-weight:700;
+    padding:2px 8px; border-radius:100px;
+    background:#EEF2EA; color:var(--ink-soft);
+    margin-left:8px;
+  }
+
+  footer{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    line-height:1.7;
+    padding:0 4px;
+  }
+  footer b{color:var(--vd);}
+
+  @media (max-width:640px){
+    .summary{grid-template-columns:1fr; gap:20px;}
+    .card{padding:22px;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div class="eyebrow">SBS아카데미 AIX학원 · CG학과</div>
+    <h1>2026년 상반기 수강생 만족도 설문 결과</h1>
+    <p class="lede">6개 문항 · 응답 48명 기준. 강의·시설·커리큘럼·운영 4개 영역에 대한 만족도를 5단계로 조사했습니다.</p>
+  </header>
+
+  <!-- 전체 요약 도넛 -->
+  <section class="card summary">
+    <svg viewBox="0 0 260 260" width="260" height="260" role="img" aria-label="전체 응답 구성 도넛 차트">
+      <circle cx="130" cy="130" r="90" fill="none" stroke="#EEF1EA" stroke-width="34"/>
+      <g transform="rotate(-90 130 130)">
+        <circle cx="130" cy="130" r="90" fill="none" stroke="var(--vs)" stroke-width="34"
+                stroke-dasharray="172.8 392.7" stroke-dashoffset="0"/>
+        <circle cx="130" cy="130" r="90" fill="none" stroke="var(--s)" stroke-width="34"
+                stroke-dasharray="212.1 353.4" stroke-dashoffset="-172.8"/>
+        <circle cx="130" cy="130" r="90" fill="none" stroke="var(--n)" stroke-width="34"
+                stroke-dasharray="119.8 445.7" stroke-dashoffset="-384.9"/>
+        <circle cx="130" cy="130" r="90" fill="none" stroke="var(--d)" stroke-width="34"
+                stroke-dasharray="45.2 520.3" stroke-dashoffset="-504.7"/>
+        <circle cx="130" cy="130" r="90" fill="none" stroke="var(--vd)" stroke-width="34"
+                stroke-dasharray="15.7 549.8" stroke-dashoffset="-549.9"/>
+      </g>
+      <text x="130" y="122" text-anchor="middle" font-size="13" fill="#5C6B5F" font-weight="700">긍정 응답</text>
+      <text x="130" y="150" text-anchor="middle" font-size="30" fill="#1E2A22" font-weight="900">68.1%</text>
+    </svg>
+
+    <div>
+      <p class="summary-title">전체 응답 구성 (6개 문항 합산)</p>
+      <p class="summary-sub">온라인 강의자료 활용도 문항은 응답 미집계로 제외</p>
+      <ul class="legend-list">
+        <li><span class="swatch" style="background:var(--vs)"></span><span class="legend-name">매우만족</span><span class="legend-pct">30.6%</span><span class="legend-count">88명</span></li>
+        <li><span class="swatch" style="background:var(--s)"></span><span class="legend-name">만족</span><span class="legend-pct">37.5%</span><span class="legend-count">108명</span></li>
+        <li><span class="swatch" style="background:var(--n)"></span><span class="legend-name">보통</span><span class="legend-pct">21.2%</span><span class="legend-count">61명</span></li>
+        <li><span class="swatch" style="background:var(--d)"></span><span class="legend-name">불만족</span><span class="legend-pct">8.0%</span><span class="legend-count">23명</span></li>
+        <li><span class="swatch" style="background:var(--vd)"></span><span class="legend-name">매우불만족</span><span class="legend-pct">2.8%</span><span class="legend-count">8명</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 문항별 막대그래프 -->
+  <section class="card">
+    <p class="section-title">문항별 응답 분포</p>
+    <p class="section-sub">100% 기준 누적 막대 · 응답 48명</p>
+
+    <div class="scale-legend">
+      <span><span class="swatch" style="background:var(--vs); width:10px; height:10px; display:inline-block; border-radius:2px;"></span>매우만족</span>
+      <span><span class="swatch" style="background:var(--s); width:10px; height:10px; display:inline-block; border-radius:2px;"></span>만족</span>
+      <span><span class="swatch" style="background:var(--n); width:10px; height:10px; display:inline-block; border-radius:2px;"></span>보통</span>
+      <span><span class="swatch" style="background:var(--d); width:10px; height:10px; display:inline-block; border-radius:2px;"></span>불만족</span>
+      <span><span class="swatch" style="background:var(--vd); width:10px; height:10px; display:inline-block; border-radius:2px;"></span>매우불만족</span>
+    </div>
+
+    <svg viewBox="0 0 940 540" width="100%" role="img" aria-label="문항별 만족도 누적 막대 그래프">
+
+      <!-- Row 1: 강의 내용 이해도 -->
+      <text x="40" y="34" font-size="14.5" font-weight="700" fill="#1E2A22">강의 내용 이해도</text>
+      <text x="255" y="34" font-size="11.5" fill="#5C6B5F">강의</text>
+      <rect x="40" y="48" width="394.2" height="26" fill="var(--vs)"/>
+      <rect x="434.2" y="48" width="322.5" height="26" fill="var(--s)"/>
+      <rect x="756.7" y="48" width="107.5" height="26" fill="var(--n)"/>
+      <rect x="864.2" y="48" width="35.8" height="26" fill="var(--d)"/>
+      <text x="235" y="66" text-anchor="end" font-size="12" fill="#1E2A22" font-weight="900">45.8%</text>
+      <text x="890" y="66" text-anchor="middle" font-size="11" fill="#1E2A22" font-weight="700">37.5%</text>
+
+      <!-- Row 2: 강사 전달력 -->
+      <text x="40" y="104" font-size="14.5" font-weight="700" fill="#1E2A22">강사 전달력</text>
+      <text x="196" y="104" font-size="11.5" fill="#5C6B5F">강의</text>
+      <rect x="40" y="118" width="447.9" height="26" fill="var(--vs)"/>
+      <rect x="487.9" y="118" width="268.75" height="26" fill="var(--s)"/>
+      <rect x="756.65" y="118" width="107.5" height="26" fill="var(--n)"/>
+      <rect x="864.15" y="118" width="17.9" height="26" fill="var(--d)"/>
+      <rect x="882.05" y="118" width="17.9" height="26" fill="var(--vd)"/>
+
+      <!-- Row 3: 실습 PC·장비 환경 (강조) -->
+      <rect x="20" y="150" width="900" height="70" rx="10" fill="var(--highlight-bg)"/>
+      <text x="40" y="174" font-size="14.5" font-weight="900" fill="var(--highlight)">실습 PC·장비 환경</text>
+      <text x="228" y="174" font-size="11.5" fill="var(--highlight)" font-weight="700">⚠ 주목 문항</text>
+      <rect x="40" y="188" width="179.2" height="26" fill="var(--vs)" opacity="0.4"/>
+      <rect x="219.2" y="188" width="250.8" height="26" fill="var(--s)" opacity="0.4"/>
+      <rect x="470" y="188" width="215.0" height="26" fill="var(--highlight)"/>
+      <rect x="685" y="188" width="143.3" height="26" fill="var(--highlight)"/>
+      <rect x="828.3" y="188" width="71.7" height="26" fill="var(--highlight)"/>
+      <rect x="40" y="188" width="860" height="26" fill="none" stroke="var(--highlight)" stroke-width="2.5" rx="2"/>
+      <text x="577" y="206" text-anchor="middle" font-size="11" fill="#fff" font-weight="900">25.0%</text>
+      <text x="756" y="206" text-anchor="middle" font-size="11" fill="#fff" font-weight="900">16.7%</text>
+      <text x="864" y="206" text-anchor="middle" font-size="11" fill="#fff" font-weight="900">8.3%</text>
+
+      <!-- Row 4: 커리큘럼 난이도 적절성 -->
+      <text x="40" y="244" font-size="14.5" font-weight="700" fill="#1E2A22">커리큘럼 난이도 적절성</text>
+      <text x="256" y="244" font-size="11.5" fill="#5C6B5F">커리큘럼</text>
+      <rect x="40" y="258" width="143.3" height="26" fill="var(--vs)"/>
+      <rect x="183.3" y="258" width="358.3" height="26" fill="var(--s)"/>
+      <rect x="541.6" y="258" width="250.8" height="26" fill="var(--n)"/>
+      <rect x="792.4" y="258" width="89.6" height="26" fill="var(--d)"/>
+      <rect x="882" y="258" width="17.9" height="26" fill="var(--vd)"/>
+      <text x="362" y="276" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">41.7%</text>
+
+      <!-- Row 5: 학원 시설 -->
+      <text x="40" y="314" font-size="14.5" font-weight="700" fill="#1E2A22">학원 시설(강의실·휴게공간)</text>
+      <text x="292" y="314" font-size="11.5" fill="#5C6B5F">시설</text>
+      <rect x="40" y="328" width="250.8" height="26" fill="var(--vs)"/>
+      <rect x="290.8" y="328" width="394.2" height="26" fill="var(--s)"/>
+      <rect x="685" y="328" width="143.3" height="26" fill="var(--n)"/>
+      <rect x="828.3" y="328" width="53.75" height="26" fill="var(--d)"/>
+      <rect x="882.05" y="328" width="17.9" height="26" fill="var(--vd)"/>
+      <text x="488" y="346" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">45.8%</text>
+
+      <!-- Row 6: 수강료 대비 만족도 -->
+      <text x="40" y="384" font-size="14.5" font-weight="700" fill="#1E2A22">수강료 대비 만족도</text>
+      <text x="248" y="384" font-size="11.5" fill="#5C6B5F">운영</text>
+      <rect x="40" y="398" width="161.25" height="26" fill="var(--vs)"/>
+      <rect x="201.25" y="398" width="340.4" height="26" fill="var(--s)"/>
+      <rect x="541.65" y="398" width="268.75" height="26" fill="var(--n)"/>
+      <rect x="810.4" y="398" width="71.7" height="26" fill="var(--d)"/>
+      <rect x="882.1" y="398" width="17.9" height="26" fill="var(--vd)"/>
+      <text x="371" y="416" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">39.6%</text>
+
+      <!-- Row 7: 온라인 강의자료 활용도 (데이터 없음) -->
+      <text x="40" y="454" font-size="14.5" font-weight="700" fill="#8A9188">온라인 강의자료 활용도</text>
+      <text x="248" y="454" font-size="11.5" fill="#8A9188">커리큘럼 · 신설</text>
+      <rect x="40" y="468" width="860" height="26" fill="var(--empty)" opacity="0.5"/>
+      <text x="470" y="486" text-anchor="middle" font-size="12" fill="#5C6B5F" font-weight="700">이번 학기 신설 항목 · 응답 집계 전(0명)</text>
+
+    </svg>
+  </section>
+
+  <footer>
+    ※ 본 자료는 실습용 가상 설문 데이터입니다. &nbsp;·&nbsp; <b>'온라인 강의자료 활용도'</b> 문항은 이번 학기 신설 항목으로 아직 응답이 집계되지 않아(응답자수 0), 전체 평균 계산에서는 제외했습니다.
+  </footer>
+
+</div>
+</body>
+</html>
